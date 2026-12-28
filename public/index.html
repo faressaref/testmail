@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempMail • بريد إلكتروني مؤقت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Naskh+Arabic:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="6" width="28" height="20" fill="none" stroke="currentColor" stroke-width="2" rx="3" ry="3"/>
+          <path d="M2 16 16 10 30 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="10" y="22" width="12" height="6" fill="currentColor" rx="1"/>
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-name">Temp<span class="brand-accent">Mail</span></div>
+          <div class="brand-desc" data-i18n="brand_desc">تemporary email</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="الوضع الليلي/النهاري" title="Dark / Light">
+          <svg class="theme-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="6"/>
+            <path d="M20 10c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2ZM12 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Z"/>
+          </svg>
+        </button>
+        <button id="langBtn" class="text-btn" aria-label="تغيير اللغة" title="English / Arabic"><span class="lang-label">EN</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Email address panel -->
+    <section class="card address-card">
+      <div class="card-head">
+        <span class="card-label" data-i18n="your_address">عنوان بريدك المؤقت</span>
+        <button id="refreshEmailBtn" class="icon-btn ghost" aria-label="تجديد العنوان" title="تجديد">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M4 4v5a5 5 0 0 0 5 5h5m0 0l-2-2m2 2l2-2m-2 2h5a5 5 0 0 0-5-5V4m0 0l2 2m-2-2l-2-2"/></svg>
+        </button>
+      </div>
+      <div class="address-row">
+        <input type="text" id="emailAddress" readonly class="address-input" spellcheck="false">
+        <button id="copyEmailBtn" class="btn" data-i18n="copy">نسخ</button>
+      </div>
+      <div class="controls">
+        <input type="text" id="usernameInput" class="input" placeholder="john.doe" maxlength="40" data-i18n-placeholder="username">
+        <select id="domainSelect" class="input select"></select>
+        <button id="applyEmailBtn" class="btn btn-primary" data-i18n="apply">تطبيق</button>
+        <button id="randomEmailBtn" class="btn" data-i18n="generate_random">توليد عشوائي</button>
+      </div>
+      <p class="hint" id="addressHint" data-i18n="address_hint">صندوق الوارد عام — أي شخص يعرف هذا العنوان يمكنه قراءته.</p>
+    </section>
+
+    <!-- Inbox panel -->
+    <section class="card inbox-card">
+      <div class="card-head">
+        <div class="title-row">
+          <h2 class="panel-title" data-i18n="inbox">صندوق الوارد</h2>
+          <span id="badge" class="badge">0</span>
+        </div>
+        <div class="card-actions">
+          <label class="switch" data-i18n="auto_refresh">تحديث تلقائي
+            <input type="checkbox" id="autoRefreshToggle" checked>
+            <span class="slider"></span>
+          </label>
+          <button id="refreshBtn" class="btn ghost" data-i18n="refresh">تحديث</button>
+          <button id="clearInboxBtn" class="btn btn-danger" data-i18n="clear_inbox">تفريغ الصندوق</button>
+        </div>
+      </div>
+      <!-- فيو قائمة الرسائل -->
+      <div id="inboxView" class="inbox-view">
+        <div id="emptyState" class="empty-state hidden">
+        <div class="empty-pic">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <rect x="40" y="74" width="120" height="86" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M40 117 L100 102 L160 117" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M100 102 L100 156" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="58" y="122" width="84" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.7"/>
+            <line x1="66" y1="134" x2="118" y2="134" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <line x1="66" y1="146" x2="100" y2="146" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <p data-i18n="inbox_empty">صندوق الوارد فارغ. تظهر الرسائل الواردة تلقائياً.</p>
+      </div>
+      <ul id="messageList" class="message-list"></ul>
+      </div>
+
+      <!-- فيو تفاصيل الرسالة — يفتح داخل صندوق الوارد نفسه، ليس لوحة جانبية -->
+      <div id="messageView" class="message-view hidden">
+        <div class="detail-header">
+          <button id="backBtn" class="btn ghost" data-i18n="back">العودة إلى الصندوق</button>
+          <h2 class="panel-title" data-i18n="message">الرسالة</h2>
+          <button id="deleteMsgBtn" class="btn btn-danger" data-i18n="delete">حذف</button>
+        </div>
+        <div class="detail-body">
+          <div class="detail-meta">
+            <div class="detail-row"><span class="ti" data-i18n="from">من</span><span id="detailFrom"></span></div>
+            <div class="detail-row"><span class="ti" data-i18n="subject">الموضوع</span><span id="detailSubject"></span></div>
+            <div class="detail-row"><span class="ti" data-i18n="received">وصلت في</span><span id="detailDate"></span></div>
+          </div>
+
+          <div id="otpBanner" class="otp-banner hidden">
+            <span class="otp-tag" data-i18n="verification_code">رمز التحقق</span>
+            <div class="otp-code-wrap"><span id="otpCode" class="otp-code"></span></div>
+            <button id="copyOtpBtn" class="btn btn-primary sm" data-i18n="copy_code">نسخ الكود</button>
+            <span id="copyOtpToast" class="copy-toast" data-i18n="code_copied">تم نسخ الكود</span>
+          </div>
+
+          <div id="attachments" class="attachments hidden"></div>
+          <div class="detail-content" id="detailContent"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span class="foot-note" data-i18n="footer_note">بريد مؤقت للاختبار — تنتهي الرسائل تلقائياً.</span>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
