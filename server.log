@@ -1,0 +1,2 @@
+tempmail backend listening on http://localhost:3000
+email provider: onesec.email (expiration: 60 min)
