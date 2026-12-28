@@ -1,16 +1,28 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import SecmailProvider from './lib/providers/secmail.js';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || '*' }));
 app.use(express.json());
-app.use(express.static('public'));
+// Serve the frontend from the public folder using an absolute path so it
+// works no matter what working directory the host starts the app from.
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Safety net: always serve the frontend index page on the root path.
+app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // ---------- Provider ----------
 const fallbackDomains = process.env.SECMAIL_FALLBACK_DOMAINS
